@@ -1,66 +1,72 @@
 {
   "recommendations": [
     // antfu
-   "antfu.browse-lite",
-   "antfu.iconify",
-   "antfu.pnpm-catalog-lens",
-   "antfu.unocss",
-   "antfu.vite",
-   "antfu.where-am-i",
+    "antfu.browse-lite",
+    "antfu.iconify",
+    "antfu.pnpm-catalog-lens",
+    "antfu.unocss",
+    "antfu.vite",
+    "antfu.where-am-i",
 
-   // themes & icons
-   "antfu.icons-carbon",
-   "antfu.theme-vitesse",
-   "sainnhe.gruvbox-material",
-   "catppuccin.catppuccin-vsc-icons",
+    // themes & icons
+    "antfu.icons-carbon",
+    "antfu.theme-vitesse",
+    "sainnhe.gruvbox-material",
+    "catppuccin.catppuccin-vsc-icons",
+    // "vscode-icons-team.vscode-icons",
 
-   // tools
-   "alefragnani.project-manager",
-   "dbaeumer.vscode-eslint",
-   "editorconfig.editorconfig",
-   "esbenp.prettier-vscode",
-   "christian-kohler.path-intellisense",
-   "intellsmi.comment-translate",
-   "johnsoncodehk.vscode-tsconfig-helper",
-   "lokalise.i18n-ally",
-   "mpontus.tab-cycle",
-   "ms-ceintl.vscode-language-pack-zh-hans",
-   "naumovs.color-highlight",
-   "nucllear.vscode-extension-auto-import",
-   "pflannery.vscode-versionlens",
-   "shardulm94.trailing-spaces",
-   "streetsidesoftware.code-spell-checker",
-   "ultram4rine.vscode-choosealicense",
-   "usernamehw.errorlens",
-   "wix.vscode-import-cost",
-   "yoavbls.pretty-ts-errors",
+    // tools
+    "alefragnani.project-manager",
+    "christian-kohler.path-intellisense",
+    "intellsmi.comment-translate",
+    "lokalise.i18n-ally",
+    "mpontus.tab-cycle",
+    "ms-ceintl.vscode-language-pack-zh-hans",
+    "naumovs.color-highlight",
+    "nucllear.vscode-extension-auto-import",
+    "pflannery.vscode-versionlens",
+    "ultram4rine.vscode-choosealicense",
+    "wix.vscode-import-cost",
 
-   // css
-   "bradlc.vscode-tailwindcss",
-   "styled-components.vscode-styled-components",
+    // fmt & lint
+    "oxc.oxc-vscode",
+    "dbaeumer.vscode-eslint",
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    "shardulm94.trailing-spaces",
 
-   // markdown
-   "davidanson.vscode-markdownlint",
-   "yzhang.markdown-all-in-one",
+    // ts & error
+    "johnsoncodehk.vscode-tsconfig-helper",
+    "streetsidesoftware.code-spell-checker",
+    "usernamehw.errorlens",
+    "yoavbls.pretty-ts-errors",
 
-   // git
-   "eamodio.gitlens",
+    // css
+    "bradlc.vscode-tailwindcss",
+    "styled-components.vscode-styled-components",
 
-   // ai
-  "anthropic.claude-code",
-  "github.copilot",
-  "github.copilot-chat",
-  "sst-dev.opencode",
+    // markdown
+    "davidanson.vscode-markdownlint",
+    "yzhang.markdown-all-in-one",
 
-   // github
-   "github.vscode-github-actions",
-   "github.vscode-pull-request-github",
+    // git
+    "eamodio.gitlens",
 
-   // react
-   "dsznajder.es7-react-js-snippets",
-   "blazejkustra.react-compiler-marker",
+    // ai
+    "anthropic.claude-code",
+    "github.copilot",
+    "github.copilot-chat",
+    "sst-dev.opencode",
 
-   // vue
-   "vue.volar"
+    // github
+    "github.vscode-github-actions",
+    "github.vscode-pull-request-github",
+
+    // react
+    "dsznajder.es7-react-js-snippets",
+    "blazejkustra.react-compiler-marker",
+
+    // vue
+    "vue.volar"
   ]
 }
