@@ -44,6 +44,44 @@ sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools
 ls ~/.oh-my-zsh/themes/
 ```
 
+## Oxc
+
+[`.oxfmtrc.json`](.oxfmtrc.json)</br>
+
+```shell
+# oxlint https://oxc.rs/docs/guide/usage/linter/quickstart.html
+
+# pnpm
+pnpm add -D oxlint
+
+# .oxlintrc.json
+oxlint --init
+
+# package.json
+{
+  "scripts": {
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  }
+}
+
+# oxfmt https://oxc.rs/docs/guide/usage/formatter/quickstart.html
+
+# pnpm
+pnpm add -D oxfmt
+
+# .oxfmtrc.json
+oxfmt --init
+
+# package.json
+{
+  "scripts": {
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  }
+}
+```
+
 ## Mac
 
 - [Homebrew](https://brew.sh/)

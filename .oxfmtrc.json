@@ -1,0 +1,166 @@
+{
+  // ==================== 基础格式化规则 ====================
+
+  // 每行代码建议的最大字符长度，超过则尝试换行
+  // Oxfmt 默认 100，比 Prettier 的 80 更适合 TypeScript 类型注解和现代宽屏
+  // 原因：TS 类型注解较长、import 语句多、现代屏幕更宽、减少 LLM token 数量
+  "printWidth": 100,
+
+  // 每个缩进级别使用的空格数
+  // 2 是前端社区的主流选择，清晰且层级感好
+  "tabWidth": 2,
+
+  // 是否使用制表符(\t)进行缩进，false 表示使用空格
+  // 使用空格可确保在所有环境下缩进外观一致
+  "useTabs": false,
+
+  // 语句末尾是否添加分号
+  // false = 无分号风格（依赖 ASI 自动分号插入），更简洁
+  // true = 保留分号（JavaScript 语言规范）
+  "semi": false,
+
+  // 是否使用单引号，false 表示使用双引号
+  // 前端社区普遍偏好单引号，建议设为 true
+  "singleQuote": true,
+
+  // JSX 属性中是否使用单引号，false 表示使用双引号
+  "jsxSingleQuote": false,
+
+  // 多行结构末尾是否添加逗号
+  // "all" = 尽可能添加（数组、对象、函数参数等）
+  // 好处：新增属性时 Git diff 更清晰，只需新增一行，无需修改上一行
+  "trailingComma": "all",
+
+  // 对象字面量的花括号内侧是否打印空格
+  // true = { foo: bar }，false = {foo: bar}
+  "bracketSpacing": true,
+
+  // JSX 中多行元素的 '>' 是否放在最后一行的末尾
+  // false = '>' 另起一行（传统风格），true = 放在最后属性后面
+  "bracketSameLine": false,
+
+  // 箭头函数参数是否总是被括号包裹
+  // "always" = (x) => x，"avoid" = x => x
+  // "always" 可保证添加或删除参数时语法一致性
+  "arrowParens": "always",
+
+  // 文件末尾是否插入一个空行
+  // 符合 POSIX 标准，避免某些命令行工具处理文件时出错
+  // 这是 Oxfmt 新增的实用功能，Prettier 不支持
+  "insertFinalNewline": true,
+
+  // 文件使用的换行符类型
+  // "lf" = Unix 风格(\n)，"crlf" = Windows 风格(\r\n)
+  // 推荐 "lf"，避免跨平台换行符混乱，Oxfmt 不支持 "auto"
+  "endOfLine": "lf",
+
+  // HTML/JSX 中每个属性是否单独一行
+  // false = 属性在一行内，超过 printWidth 才换行
+  "singleAttributePerLine": false,
+
+  // ==================== 忽略规则 ====================
+
+  // 忽略格式化的文件/目录（支持 glob 模式）
+  // 相当于 Prettier 的 .prettierignore，但整合在配置文件中
+  "ignorePatterns": [
+    // 构建产物目录
+    "dist/**",
+    "build/**",
+    "out/**",
+    ".next/**",
+    ".nuxt/**",
+    ".output/**",
+
+    // 依赖目录
+    "node_modules/**",
+
+    // 测试覆盖率报告
+    "coverage/**",
+    ".nyc_output/**",
+
+    // 缓存目录
+    ".cache/**",
+    ".parcel-cache/**",
+    ".turbo/**",
+
+    // 压缩后的文件
+    "**/*.min.js",
+    "**/*.min.css",
+
+    // 生成的类型声明文件
+    "**/*.d.ts",
+
+    // 锁文件
+    "**/package-lock.json",
+    "**/pnpm-lock.yaml",
+    "**/yarn.lock"
+  ],
+
+  // ==================== 文件类型覆盖规则 ====================
+
+  // 为特定文件类型覆盖上述规则
+  "overrides": [
+    {
+      // 匹配测试文件
+      "files": ["*.test.js", "*.spec.ts", "*.test.tsx"],
+      "options": {
+        // 测试文件可以允许更长的行，便于写断言
+        "printWidth": 120
+      }
+    },
+    {
+      // 匹配配置文件
+      "files": ["*.json", "*.jsonc", "*.json5"],
+      "options": {
+        // JSON 文件通常不需要尾随逗号
+        "trailingComma": "none"
+      }
+    },
+    {
+      // 匹配 Markdown 文件
+      "files": ["*.md", "*.mdx"],
+      "options": {
+        "printWidth": 80,
+        "tabWidth": 4
+      }
+    }
+  ],
+
+  // ==================== 排序功能（Beta 版本新增）====================
+  // 以下功能在 Oxfmt Beta 版本中可用，Alpha 版本可能不支持
+
+  // 是否对 package.json 字段进行排序
+  // 默认 true，按合理顺序排列（name, version, scripts, dependencies...）
+  "sortPackageJson": true,
+
+  // 是否对导入语句进行排序（需要显式开启）
+  // 默认 false，以下配置为推荐的分组策略
+  "sortImports": {
+    // 不同分组之间是否插入空行
+    "newlinesBetween": true,
+    // 是否忽略大小写排序
+    "ignoreCase": true,
+    // 导入分组顺序
+    "groups": [
+      "type-import", // 类型导入 (import type)
+      ["value-builtin", "value-external"], // Node.js 内置模块 + 第三方库
+      "type-internal", // 内部类型导入
+      "value-internal", // 内部模块导入（相对路径、别名路径）
+      ["type-parent", "type-sibling", "type-index"], // 父级/同级/索引类型
+      ["value-parent", "value-sibling", "value-index"], // 父级/同级/索引模块
+      "unknown"
+    ]
+  },
+
+  // 是否对 Tailwind CSS 类名进行排序（需要显式开启）
+  // 默认 false，prettier-plugin-tailwindcss
+  "sortTailwindcss": {
+    // 识别为 Tailwind 类名的工具函数
+    "functions": ["clsx", "cn", "twMerge", "classNames"]
+  },
+
+  // ==================== Schema（提供智能提示）====================
+
+  // 为编辑器提供配置文件的智能提示和校验
+  "$schema": "./node_modules/oxfmt/configuration_schema.json"
+}
