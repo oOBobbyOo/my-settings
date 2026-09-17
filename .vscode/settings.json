@@ -117,7 +117,19 @@
     { "rule": "*quotes", "severity": "off" },
     { "rule": "*semi", "severity": "off" }
   ],
-  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "vue", "html", "markdown", "json", "jsonc", "yaml", "toml"],
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "vue",
+    "html",
+    "markdown",
+    "json",
+    "jsonc",
+    "yaml",
+    "toml"
+  ],
 
   "github.copilot.enable": {
     "*": true,
@@ -185,14 +197,9 @@
 
   // I only use Prettier for manually formatting
   "prettier.enable": false,
-  "prettier.printWidth": 200,
+  "prettier.printWidth": 100,
   "prettier.semi": false,
   "prettier.singleQuote": true,
-
-  // markdownlint
-  "markdownlint.config": {
-    "MD033": false
-  },
 
   // vite
   "vite.autoStart": false,

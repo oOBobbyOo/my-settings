@@ -352,3 +352,14 @@ function gtag() {
 function gsync() {
   git fetch upstream && git checkout master && git merge upstream/master && git push origin master
 }
+
+# --------------------------------------------------------------------------- #
+# User configuration
+# --------------------------------------------------------------------------- #
+
+# nvmd
+export NVMD_DIR="$HOME/.nvmd"
+export PATH="$NVMD_DIR/bin:$PATH"
+
+# ai
+export TOKENHUB_API_KEY=""
