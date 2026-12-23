@@ -3,7 +3,7 @@
 
   // 每行代码建议的最大字符长度，超过则尝试换行
   // Oxfmt 默认 100，比 Prettier 的 80 更适合 TypeScript 类型注解和现代宽屏
-  // 原因：TS 类型注解较长、import 语句多、现代屏幕更宽、减少 LLM token 数量
+  // 原因：TS 类型注解、import 语句通常较长，现代屏幕也更宽
   "printWidth": 100,
 
   // 每个缩进级别使用的空格数
@@ -46,7 +46,7 @@
 
   // 文件末尾是否插入一个空行
   // 符合 POSIX 标准，避免某些命令行工具处理文件时出错
-  // 这是 Oxfmt 新增的实用功能，Prettier 不支持
+  // Prettier 无此选项，由 .editorconfig 控制
   "insertFinalNewline": true,
 
   // 文件使用的换行符类型
@@ -62,26 +62,27 @@
 
   // 忽略格式化的文件/目录（支持 glob 模式）
   // 相当于 Prettier 的 .prettierignore，但整合在配置文件中
+  // 注意：模式相对配置文件所在目录解析，匹配嵌套目录需使用 **/ 前缀
   "ignorePatterns": [
     // 构建产物目录
-    "dist/**",
-    "build/**",
-    "out/**",
-    ".next/**",
-    ".nuxt/**",
-    ".output/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/out/**",
+    "**/.next/**",
+    "**/.nuxt/**",
+    "**/.output/**",
 
     // 依赖目录
-    "node_modules/**",
+    "**/node_modules/**",
 
     // 测试覆盖率报告
-    "coverage/**",
-    ".nyc_output/**",
+    "**/coverage/**",
+    "**/.nyc_output/**",
 
     // 缓存目录
-    ".cache/**",
-    ".parcel-cache/**",
-    ".turbo/**",
+    "**/.cache/**",
+    "**/.parcel-cache/**",
+    "**/.turbo/**",
 
     // 压缩后的文件
     "**/*.min.js",
@@ -98,36 +99,37 @@
 
   // ==================== 文件类型覆盖规则 ====================
 
-  // 为特定文件类型覆盖上述规则
+  // 为特定文件类型覆盖上述规则（按顺序匹配，靠后的覆盖优先级更高）
   "overrides": [
     {
-      // 匹配测试文件
-      "files": ["*.test.js", "*.spec.ts", "*.test.tsx"],
+      // 匹配测试文件（含嵌套目录与常见后缀）
+      "files": ["**/*.{test,spec}.{js,jsx,ts,tsx}"],
       "options": {
         // 测试文件可以允许更长的行，便于写断言
         "printWidth": 120
       }
     },
     {
-      // 匹配配置文件
-      "files": ["*.json", "*.jsonc", "*.json5"],
+      // 匹配 JSON 类配置文件
+      "files": ["**/*.json", "**/*.jsonc", "**/*.json5"],
       "options": {
-        // JSON 文件通常不需要尾随逗号
+        // .json 本身不会输出尾逗号，此项主要影响 .jsonc 和 .json5
         "trailingComma": "none"
       }
     },
     {
       // 匹配 Markdown 文件
-      "files": ["*.md", "*.mdx"],
+      "files": ["**/*.md", "**/*.mdx"],
       "options": {
+        // 配合 proseWrap: "always" 时才会按 80 列重排正文段落
+        "proseWrap": "always",
         "printWidth": 80,
-        "tabWidth": 4
+        "tabWidth": 2
       }
     }
   ],
 
-  // ==================== 排序功能（Beta 版本新增）====================
-  // 以下功能在 Oxfmt Beta 版本中可用，Alpha 版本可能不支持
+  // ==================== 排序功能 ====================
 
   // 是否对 package.json 字段进行排序
   // 默认 true，按合理顺序排列（name, version, scripts, dependencies...）
@@ -138,29 +140,165 @@
   "sortImports": {
     // 不同分组之间是否插入空行
     "newlinesBetween": true,
-    // 是否忽略大小写排序
+    // 是否忽略大小写排序（true = 忽略大小写）
     "ignoreCase": true,
+    // 识别为内部模块的路径前缀（默认已包含 ["~/", "@/", "#"]）
+    // 显式写出以兼容低版本，并匹配 Nuxt 的 #app、#imports 等路径别名
+    "internalPattern": ["~/", "@/", "#"],
+    // 自定义分组，按照 groupName 定义分组名称，elementNamePattern 定义匹配模式（必须是字符串数组）
+    // 每个框架拆成 -type（仅 import type）与 value 两组，便于在 groups 中紧邻排列
+    "customGroups": [
+      // React 相关库（覆盖主包、子路径与生态包）
+      {
+        "groupName": "react-libs-type",
+        "selector": "external",
+        "modifiers": ["type"],
+        "elementNamePattern": ["react", "react-*", "react-*/**", "react/*", "react/**"]
+      },
+      {
+        "groupName": "react-libs",
+        "selector": "external",
+        "modifiers": ["value"],
+        "elementNamePattern": ["react", "react-*", "react-*/**", "react/*", "react/**"]
+      },
+      // Next.js 相关库（覆盖 next-* 生态包、next/* 子路径与 @next/* 包）
+      {
+        "groupName": "next-libs-type",
+        "selector": "external",
+        "modifiers": ["type"],
+        "elementNamePattern": ["next", "next-*", "next-*/**", "next/*", "next/**", "@next/**"]
+      },
+      {
+        "groupName": "next-libs",
+        "selector": "external",
+        "modifiers": ["value"],
+        "elementNamePattern": ["next", "next-*", "next-*/**", "next/*", "next/**", "@next/**"]
+      },
+      // Vue 相关库（Vue 3 生态：覆盖主包、子路径、@vue/*、@vueuse/* 与 pinia、@unhead/* 等生态包）
+      {
+        "groupName": "vue-libs-type",
+        "selector": "external",
+        "modifiers": ["type"],
+        "elementNamePattern": [
+          "vue",
+          "vue-*",
+          "vue-*/**",
+          "vue/*",
+          "vue/**",
+          "@vue/**",
+          "@vueuse/**",
+          "pinia",
+          "pinia-*",
+          "pinia/**",
+          "@unhead/**"
+        ]
+      },
+      {
+        "groupName": "vue-libs",
+        "selector": "external",
+        "modifiers": ["value"],
+        "elementNamePattern": [
+          "vue",
+          "vue-*",
+          "vue-*/**",
+          "vue/*",
+          "vue/**",
+          "@vue/**",
+          "@vueuse/**",
+          "pinia",
+          "pinia-*",
+          "pinia/**",
+          "@unhead/**"
+        ]
+      },
+      // Nuxt 相关库（覆盖 nuxt-* 生态包、nuxt/* 子路径、@nuxt/* 与 @nuxtjs/* 包）
+      {
+        "groupName": "nuxt-libs-type",
+        "selector": "external",
+        "modifiers": ["type"],
+        "elementNamePattern": [
+          "nuxt",
+          "nuxt-*",
+          "nuxt-*/**",
+          "nuxt/*",
+          "nuxt/**",
+          "@nuxt/*",
+          "@nuxt/**",
+          "@nuxtjs/**"
+        ]
+      },
+      {
+        "groupName": "nuxt-libs",
+        "selector": "external",
+        "modifiers": ["value"],
+        "elementNamePattern": [
+          "nuxt",
+          "nuxt-*",
+          "nuxt-*/**",
+          "nuxt/*",
+          "nuxt/**",
+          "@nuxt/*",
+          "@nuxt/**",
+          "@nuxtjs/**"
+        ]
+      }
+    ],
     // 导入分组顺序
+    // 说明：每个框架的 type 与 value 两组紧邻（用 {"newlinesBetween": false} 取消两组之间的空行），
+    // 框架组放在 type-external 之前，避免框架的 import type 被 type-external 统一吸走而无法与值导入相邻；
+    // Node.js 内置模块同样按 type/value 紧邻处理，放在最前，避免被 type-external 吸走后无法与值导入相邻；
+    // 其余第三方库也按 type-external / value-external 紧邻处理；
+    // 内部模块与父级/同级/索引模块同样按 type/value 紧邻处理
     "groups": [
-      "type-import", // 类型导入 (import type)
-      ["value-builtin", "value-external"], // Node.js 内置模块 + 第三方库
+      "type-builtin", // Node.js 内置模块类型导入
+      { "newlinesBetween": false },
+      "value-builtin", // Node.js 内置模块
+      { "newlinesBetween": true },
+      "react-libs-type",
+      { "newlinesBetween": false },
+      "react-libs",
+      { "newlinesBetween": true },
+      "next-libs-type",
+      { "newlinesBetween": false },
+      "next-libs",
+      { "newlinesBetween": true },
+      "vue-libs-type",
+      { "newlinesBetween": false },
+      "vue-libs",
+      { "newlinesBetween": true },
+      "nuxt-libs-type",
+      { "newlinesBetween": false },
+      "nuxt-libs",
+      { "newlinesBetween": true },
+      "type-external", // 其余第三方类型导入 (import type)
+      { "newlinesBetween": false },
+      "value-external", // 其余第三方库
+      { "newlinesBetween": true },
       "type-internal", // 内部类型导入
+      { "newlinesBetween": false },
       "value-internal", // 内部模块导入（相对路径、别名路径）
+      { "newlinesBetween": true },
       ["type-parent", "type-sibling", "type-index"], // 父级/同级/索引类型
+      { "newlinesBetween": false },
       ["value-parent", "value-sibling", "value-index"], // 父级/同级/索引模块
+      { "newlinesBetween": true },
+      "style", // 样式文件导入
+      "side_effect_style", // 样式副作用导入
+      "side_effect", // 其他副作用导入
       "unknown"
     ]
   },
 
   // 是否对 Tailwind CSS 类名进行排序（需要显式开启）
-  // 默认 false，prettier-plugin-tailwindcss
+  // 默认 false，prettier-plugin-tailwindcss 的同类功能
   "sortTailwindcss": {
     // 识别为 Tailwind 类名的工具函数
-    "functions": ["clsx", "cn", "twMerge", "classNames"]
-  },
+    "functions": ["clsx", "cn", "twMerge", "classNames", "cva", "tv"]
+  }
 
   // ==================== Schema（提供智能提示）====================
 
   // 为编辑器提供配置文件的智能提示和校验
-  "$schema": "./node_modules/oxfmt/configuration_schema.json"
+  // 目录下无 ./node_modules，启用时可改用远端地址：
+  // "$schema": "https://unpkg.com/oxfmt@0.84.0/configuration_schema.json"
 }
